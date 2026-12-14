@@ -111,6 +111,15 @@ docker run -v ml-artifacts:/app/artifacts docker-ml-projeto-inference \
   python src/inference.py --efficiency 300 --version heat_efficiency_model_2026-05-03_22-04-04
 ```
 
+- API de predição (comando padrão da imagem de inferência, porta 8080):
+```bash
+docker run -p 8080:8080 -v $(pwd)/artifacts:/app/artifacts docker-ml-projeto-inference
+```
+
+A documentação interativa fica em http://localhost:8080/docs. O volume com `artifacts/` é obrigatório: sem nenhum modelo treinado, as rotas `/predict/*` retornam erro. Para testar: `python call_api.py` (requer `pip install requests`).
+
+> Execução local (fora do Docker): a partir deste módulo o código importa o pacote `src`, então rode a inferência com `python -m src.inference --efficiency 300` e a API com `uvicorn src.api:app --port 8080`, sempre a partir da raiz do repositório.
+
 ---
 
 ## 4. Consumir as imagens publicadas no Docker Hub
