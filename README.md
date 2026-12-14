@@ -18,7 +18,8 @@ source .venv/bin/activate
 
 3. Instalar as dependencias:
 ```python
-pip install -r requirements.txt
+pip install -r requirements-train.txt
+pip install -r requirements-inference.txt
 ```
 
 4. Criar a imagem:
