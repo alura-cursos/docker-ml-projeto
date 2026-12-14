@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from src.inference import get_model, predict_data, predict_eff
@@ -34,7 +34,7 @@ def predict_efficiency(req: EfficiencyRequest) -> OutputEffResponse:
     try:
         res = predict_eff(get_model(), req.dia)
     except Exception as e:
-        return {"error": str(e)}
+        raise HTTPException(status_code=500, detail=str(e))
     return OutputEffResponse(predicao=res)
 
 
@@ -43,5 +43,5 @@ def predict_day(req: DayRequest) -> OutputDayResponse:
     try:
         day = predict_data(get_model(), req.eficiencia)
     except Exception as e:
-        return {"error": str(e)}
+        raise HTTPException(status_code=500, detail=str(e))
     return OutputDayResponse(day=day)

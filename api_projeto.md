@@ -1,5 +1,10 @@
 # API REST — plano de aplicação
 
+> **Nota:** este é o plano inicial. A implementação final do repositório difere em alguns pontos:
+> os imports usam o pacote `src` (`from src.inference import ...`), a API sobe com `uvicorn src.api:app`,
+> o `Dockerfile.inference` define `PYTHONPATH=/app`, a rota `/predict/day` retorna `{"day": ...}`,
+> existem também as rotas `GET /health` e `GET /version`, e as versões usadas estão em `requirements-inference.txt`.
+
 FastAPI sobre o modelo treinado. Carrega o pickle uma vez e expõe
 predições em HTTP.
 
